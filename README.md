@@ -12,5 +12,5 @@ Danach http://localhost:8000 öffnen. Die Shop-Links verweisen weiterhin auf den
 - campaign.webp: großes Kampagnenmotiv
 - collection.webp: Gruppenaufnahme der Kollektionen
 - method.webp: Kit und Zubehör
-- pack-0.webp bis pack-3.webp: illustrative Verpackungsaufnahmen (die CSS-Masken sind auf die Vorschau zugeschnitten)
+- pack-0.webp bis pack-3.webp: illustrative Produktaufnahmen der quadratischen Originalverpackung (150 × 150 × 50 mm, weiß mit Sichtfenster), mit transparentem Hintergrund
 - lob.webp, layers.webp, one-length.webp: vorläufige Haarschnitt-Referenzen
