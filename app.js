@@ -19,7 +19,7 @@ let previousTrigger=null;
 const tile=(p)=>{const [name,col,price,color,photo]=p;
  const card=document.createElement('button');card.className='product-card';card.type='button';
  card.setAttribute('aria-label',name+', '+col+', '+price+' Euro – Produktdetails');
- card.innerHTML='<div class="product-image"><div class="packshot pack-'+photo+'"><img src="assets/pack-'+photo+'.webp" alt="" width="512" height="512" loading="lazy"></div><span class="product-label">'+col+'</span></div><div class="product-info"><div><h3><span class="shade-dot" style="background:'+color+'"></span>'+name+'</h3><p>Double Tape Wefts</p></div><span class="product-price">'+price+' €</span></div>';
+ card.innerHTML='<div class="product-image"><div class="packshot pack-'+photo+'"><img src="assets/pack-'+photo+'.webp" alt="" width="512" height="512" loading="lazy"></div><span class="product-label">'+col+'</span></div><div class="product-info"><div><h3><span class="shade-dot" style="background:'+color+'"></span>'+name+'</h3><p>Double Tape Wefts · 100 % Echthaar</p></div><span class="product-price">'+price+' €</span></div>';
  card.addEventListener('click',()=>openProduct(p,card));return card;
 };
 function updateControls(){prev.disabled=track.scrollLeft<=3;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-3;}
