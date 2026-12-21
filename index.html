@@ -1,210 +1,99 @@
 <!doctype html>
 <html lang="de">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BLOOMÉ Volume — Haarverlängerung für zu Hause</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;color:#302019;background:#f8f4ed;font:15px/1.5 Arial,sans-serif}
-a,button{color:inherit;text-decoration:none}
-button{border:0;cursor:pointer;background:none;padding:0;font:inherit}
-main{height:320svh}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 30% 42%,#fffdf9,transparent 58%),linear-gradient(115deg,#f3eee6 40%,#d1bda8)}
-canvas{position:absolute;width:58%;height:258%;right:-2%;top:0;opacity:0;transition:opacity .55s;will-change:transform}
-.ready{opacity:1}
-h1,h2{font:normal 8.3vw/1 'Times New Roman',serif;letter-spacing:-.064em;margin:0}
-h1 span,.panel{position:absolute;top:50%;left:7%;transform:translateY(-50%)}
-h1 span{white-space:nowrap}
-#more{font-style:italic;opacity:0}
-.panel{width:39%;max-width:570px;opacity:0}
-.brand{font-size:10px;letter-spacing:.28em}
-h2{font-size:min(5.3vw,82px);margin:14px 0 24px}
-.tabs{display:flex;gap:24px;margin:0 0 20px}
-.tabs button{padding:5px 0;border-bottom:1px solid transparent;opacity:.65}
-.tabs [aria-pressed=true]{border-color:currentColor;opacity:1}
-.swatches{display:flex;gap:clamp(7px,1vw,16px)}
-.swatches button{width:14%;aspect-ratio: .68;border-radius:50px;background:repeating-linear-gradient(86deg,#fff1,transparent 1px,#18090022 2px,transparent 4px),linear-gradient(167deg,transparent 16%,#fff4 40%,transparent 60%,#0002),linear-gradient(91deg,var(--a),var(--b),var(--a))}
-.swatches [aria-pressed=true],.swatches button:hover{outline:1px solid;outline-offset:3px}
-output{display:block;font:24px Georgia;margin:20px 0 6px}
-small{font-size:12px;display:block}
-.cta{display:inline-block;background:#302019;color:white;padding:13px 22px;border-radius:32px;margin-top:22px;font-size:14px}
-.details{padding:10vw 7vw;display:flex;justify-content:space-between;align-items:center;gap:4vw}
-.details p{max-width:440px}
-footer{padding:26px 7vw;border-top:1px solid #39291f35;display:flex;justify-content:space-between;font-size:13px}
-@media(max-width:760px){
- canvas{width:70%;right:-19%}
- h1{font-size:10.8vw}
- h1 span,.panel{left:5%}
- .panel{width:55%}
- h2{font-size:10vw}
- .brand{font-size:8px;letter-spacing:.16em}
- .tabs{gap:14px;font-size:13px}
- .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:190px}
- .swatches button{width:100%;aspect-ratio:1.15}
- output{font-size:19px}
- .details{display:block;padding:70px 6vw}
-}
-@media(max-height:550px){
- .panel{width:42%}h2{font-size:6vh;margin:4px 0}.tabs{margin:4px 0 8px}
- .swatches{display:flex;max-width:80vh}.swatches button{aspect-ratio:1}
- output,.cta{margin-top:9px;font-size:15px}.cta{padding:7px 15px}
-}
-@media(prefers-reduced-motion:reduce){canvas{transition:none}}
-</style>
-<main id="oben">
-<div class="stage">
-<canvas aria-hidden="true"></canvas>
-<h1 lang="en"><span id="first">Your hair…</span> <span id="more">Just more.</span></h1>
-<section class="panel" inert>
-<div class="brand">BLOOMÉ VOLUME</div>
-<h2>Deine <em>Farbe.</em></h2>
-<div class="tabs" role="group" aria-label="Kollektion"></div>
-<div class="swatches" role="group" aria-label="Haarfarbe"></div>
-<output aria-live="polite"></output>
-<small>Farbvorschau zur Orientierung</small>
-<a class="cta" href="https://bloomevolume.com/">Zum Shop →</a>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f5">
+<meta name="description" content="Entdecke BLOOMÉ Volume Double Tape Wefts – Haarverlängerung für zu Hause.">
+<link rel="preload" as="image" href="assets/bloome-espresso.webp">
+<link rel="stylesheet" href="style.css">
+<title>BLOOMÉ — The Hair Experience</title>
+</head>
+<body>
+<a class="skip" href="#method">Zum Inhalt springen</a>
+<main id="top">
+<section class="journey" aria-label="The Hair Experience">
+  <div class="stage">
+    <div class="atmosphere"></div>
+    <div class="hair-scene" aria-hidden="true">
+      <canvas class="hair" id="hair"></canvas>
+      <img class="hair fallback-hair" src="assets/bloome-espresso.webp" alt="">
+    </div>
+    <div class="vignette"></div>
+    <header class="header">
+      <a href="#top" class="wordmark" aria-label="BLOOMÉ Volume Startseite">BLOOMÉ<small>VOLUME</small></a>
+      <nav class="navigation" aria-label="Hauptnavigation">
+        <a href="#method">The method</a>
+        <button data-go="1">Find your shade</button>
+        <a href="#map">Find your map</a>
+      </nav>
+      <a class="shop-link" href="https://bloomevolume.com/">Shop <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="chapter" id="opening">
+      <h1>Your new hair.<span class="accent">Made easy.</span></h1>
+      <p>Salon-worthy hair, at home.</p>
+    </div>
+    <div class="chapter" id="second" aria-hidden="true">
+      <h2>More hair.<span class="accent">More you.</span></h2>
+      <p>Deine Länge. Deine Fülle. Dein Look.</p>
+    </div>
+    <div class="chapter" id="third" aria-hidden="true">
+      <h2>Wear it.<span class="accent">Again and again.</span></h2>
+      <p>Flexible Haarverlängerung, die du wiederverwenden kannst.</p>
+    </div>
+    <section class="shades" id="shades" aria-label="Haarfarbauswahl" inert>
+      <h2>Find your <em>shade.</em></h2>
+      <div class="tabs" role="group" aria-label="Kollektionen"></div>
+      <div class="swatches" role="group" aria-label="Haarfarben"></div>
+      <div class="selection">
+        <div><output aria-live="polite"></output><small>Double Tape Wefts · 50 cm · 100 g</small></div>
+        <div class="price"></div>
+      </div>
+      <a class="cta" href="https://bloomevolume.com/">Zum Shop <span aria-hidden="true">↗</span></a>
+      <p class="shade-note">Digitale Farbvorschau zur Orientierung.</p>
+    </section>
+    <button id="scrollcue" data-go=".32"><span aria-hidden="true">↓</span> Discover the experience</button>
+    <div class="stage-caption">DOUBLE TAPE WEFTS</div>
+    <div class="progress" aria-hidden="true"><i></i></div>
+  </div>
 </section>
-</div>
+<section id="method" class="method">
+  <div class="method-visual" aria-hidden="true">
+    <div class="method-lock"><img src="assets/bloome-espresso.webp" loading="lazy" alt=""></div>
+  </div>
+  <div class="method-copy">
+    <div class="eyebrow">THE BLOOMÉ METHOD</div>
+    <h2>Salon-worthy hair.<br><em>At home.</em></h2>
+    <p>Unsere Double Tape Wefts sind durchgehende, doppelseitig klebende Tressen. Du kannst sie individuell auf deine Haarpartien abstimmen und wiederverwenden.</p>
+    <dl class="facts"><div><dt>50 cm</dt><dd>Haarlänge</dd></div><div><dt>100 g</dt><dd>Pro Set</dd></div><div><dt>70 cm</dt><dd>Gesamtbreite</dd></div></dl>
+    <a class="text-link" href="#map">Finde deine persönliche Map <span aria-hidden="true">↘</span></a>
+  </div>
+</section>
+<section class="map" id="map">
+  <div class="map-copy">
+    <div class="eyebrow">THE PERSONAL HAIR GUIDE</div>
+    <h2>Find your <em>map.</em></h2>
+    <p>Dein Haar ist einzigartig. Deine Extensions Map auch. Haarschnitt, Haarlänge, Fülle, Struktur und dein gewünschtes Ergebnis bestimmen die individuelle Platzierung.</p>
+    <details><summary>So funktioniert der Fragebogen <span aria-hidden="true">+</span></summary>
+      <ol><li>Deinen Haarschnitt auswählen</li><li>Natürliche Haarlänge angeben</li><li>Deine Haarfülle bestimmen</li><li>Haarstruktur auswählen</li><li>Gewünschtes Ergebnis festlegen</li></ol>
+      <p>Die individuelle Map wird in einer separaten Demo entwickelt. Die Integration folgt.</p>
+    </details>
+  </div>
+  <div class="haircuts" aria-label="Beispiel-Haarschnitte">
+    <figure><img src="assets/lob.webp" alt="Long Bob, Rückansicht" width="358" height="478" loading="lazy"><figcaption>The Lob</figcaption></figure>
+    <figure><img src="assets/layers.webp" alt="Langes gestuftes Haar, Rückansicht" width="358" height="478" loading="lazy"><figcaption>Long Layers</figcaption></figure>
+    <figure><img src="assets/one-length.webp" alt="Langes Haar mit gerader Schnittkante, Rückansicht" width="358" height="478" loading="lazy"><figcaption>One Length</figcaption></figure>
+  </div>
+</section>
+<section class="collections" id="collections">
+  <h2>The <em>collections.</em></h2>
+  <div class="collections-grid">
+    <article><div class="collection-visual" id="essential-preview" aria-hidden="true"></div><div class="collection-info"><div><h3>Essential</h3><p>6 natürliche Nuancen</p></div><p>260 €</p></div><button class="text-link" data-collection="0">Entdecken <span aria-hidden="true">↗</span></button></article>
+    <article><div class="collection-visual" id="dimension-preview" aria-hidden="true"></div><div class="collection-info"><div><h3>Dimension</h3><p>5 mehrdimensionale Nuancen</p></div><p>280 €</p></div><button class="text-link" data-collection="1">Entdecken <span aria-hidden="true">↗</span></button></article>
+  </div>
+</section>
 </main>
-<section class="details">
-<div><div class="brand">DOUBLE TAPE WEFTS</div>
-<h2>Haarverlängerung<br><em>für zu Hause.</em></h2></div>
-<div><p>Die doppelseitig klebenden Tressen kannst du zu Hause passend zu deinen Haarpartien zuschneiden und einsetzen.</p>
-<p>50 cm Länge · 100 g pro Set · 70 cm Gesamtbreite</p>
-<button onclick="goColors()">Zur Farbauswahl ↑</button></div>
-</section>
-<footer><span>© BLOOMÉ Volume</span><a href="#oben">Nach oben ↑</a></footer>
-<script>
-const collections=[
- ['Essential',260,{Jet:'171314',Sable:'30201b',Espresso:'472e23',Mocha:'75503d',Biscuit:'bf9a72',Frost:'eee2ce'}],
- ['Dimension',280,{Slavic:'9e815e e6d3ac',Nordics:'c3ab8b f7ecdb',Oats:'a68c72 dac3a1',Walnuts:'523526 997457',Cinnamons:'723d25 c38353'}]
-];
-// Render fine fibers once, then let scrolling move the entire lock.
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-const W=canvas.width=1080,H=canvas.height=2400;
-const frame=ctx.createImageData(W,H),pixels=frame.data;
-let seed=39;
-const random=()=> (seed=seed*16807%2147483647)/2147483647;
-const {sin,cos,exp,pow}=Math;
-const fibers=[];
-for(let i=0;i<3200;i++){
- const u=random()*2-1;
- const layer=random();
- fibers.push({u,depth:layer*(1-u*u),phase:random()*6.28,amp:random()**5*32+2,
- end:.83+random()*.15-.07*u*u,light:.58+.72*random(),speed:12+random()*15});
-}
-fibers.sort((a,b)=>a.depth-b.depth);
-function drawRows(start){
- for(let y=start;y<Math.min(start+120,H);y++){
-  const t=y/H,angle=11*t+.65;
-  const center=532+167*cos(angle)+48*sin(19*t);
-  const width=(294+42*sin(16*t+1))*(1-.64*t**4);
-  const turn=sin(angle),wave=sin(17*t);
-  // A soft inner layer prevents gaps in the dense part of the lock.
-  const core=Math.max(0,Math.min(1,(.82-t)*12));
-  for(let i=Math.floor(center-width*.89);i<center+width*.89;i++){
-   const k=4*(y*W+i);
-   pixels[k]=42;pixels[k+1]=30;pixels[k+2]=24;
-   pixels[k+3]=225*core*Math.min(1,(.9-Math.abs(i-center)/width)*10);
-  }
-  for(const f of fibers){
-   if(t>f.end)continue;
-   const {u,depth,phase,amp,light,speed}=f;
-   const x=center+width*u+turn*depth*84+amp*sin(phase+t*speed)+18*sin(9*u+wave+depth*3);
-   const p=(y*W+Math.floor(x))*4;
-   const band=sin(35*u+depth*8+wave*2);
-   const highlight=sin(13*t+.38*u+.52*depth+.085*band+.024*sin(phase));
-   const glint=exp(-19*highlight*highlight);
-   const value=(31+23*depth+9*sin(17*u+wave)+5*band+6*turn+glint*(55+35*depth))*light;
-   const opacity=Math.min(1,(f.end-t)*85)*.85;
-   for(let j=0;j<2;j++){
-    const a=opacity*(j?x%1:1-x%1),q=p+j*4;
-    const alpha=a+(1-a)*pixels[q+3]/255;
-    if(!alpha)continue;
-    const w=a/alpha;
-    pixels[q]+=w*(value-pixels[q]);
-    pixels[q+1]+=w*(value*.73+glint*10-pixels[q+1]);
-    pixels[q+2]+=w*(value*.56+glint*16-pixels[q+2]);
-    pixels[q+3]=255*alpha;
-   }
-  }
- }
- ctx.putImageData(frame,0,0,0,start,W,120);
- if(start+120<H)requestAnimationFrame(()=>drawRows(start+120));
- if(start===960)canvas.classList.add('ready');
- if(start+120>=H){complete=true;recolor()}
-}
-const $=s=>document.querySelector(s);
-const panel=$('.panel'),tabs=$('.tabs'),swatches=$('.swatches');
-let complete=false,chosen='Espresso',active=0;
-const tint=ctx.createImageData(W,H);
-function recolor(){
- if(!complete)return;
- if(chosen==='Espresso'){ctx.putImageData(frame,0,0);return}
- // Map the original strand luminance to the selected base and highlight tones.
- const colors=collections[active][2][chosen].split(' ').map(hex=>hex.match(/../g).map(c=>parseInt(c,16)));
- const lut=new Uint8ClampedArray(768);
- for(let v=0;v<256;v++){
-  const mix=Math.min(1,Math.max(0,(v-25)/60));
-  for(let c=0;c<3;c++){
-   const base=colors[0][c]*(1-mix)+(colors[1]||colors[0])[c]*mix;
-   lut[3*v+c]=v<55?base*pow(v/55,.56):base+(255-base)*(v-55)/200;
-  }
- }
- const data=tint.data;
- for(let i=0;i<data.length;i+=4){
-  const k=pixels[i]*3;
-  data[i]=lut[k];data[i+1]=lut[k+1];data[i+2]=lut[k+2];data[i+3]=pixels[i+3];
- }
- ctx.putImageData(tint,0,0);
-}
-function pick(name){
- chosen=name;
- for(const el of swatches.children)el.setAttribute('aria-pressed',el.title===name);
- $('output').textContent=name+' · '+collections[active][1]+' €';
- recolor();
-}
-function collection(i){
- active=i;
- for(const el of tabs.children)el.setAttribute('aria-pressed',el===tabs.children[i]);
- swatches.replaceChildren();
- const colors=collections[i][2];
- for(const [name,hex] of Object.entries(colors)){
-  const [a,b=a]=hex.split(' '),btn=document.createElement('button');
-  btn.title=name;btn.setAttribute('aria-label',name);
-  btn.style.setProperty('--a','#'+a);btn.style.setProperty('--b','#'+b);
-  btn.onclick=()=>pick(name);swatches.append(btn);
- }
- pick(chosen in colors?chosen:Object.keys(colors)[i?0:2]);
-}
-collections.forEach(([name],i)=>{
- const btn=document.createElement('button');btn.textContent=name;
- btn.onclick=()=>collection(i);tabs.append(btn);
-});
-collection(0);
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const distance=()=>$('main').offsetHeight-$('.stage').offsetHeight;
-function goColors(){scrollTo(0,distance());render()}
-const ease=x=>{x=Math.max(0,Math.min(x,1));return x*x*(3-2*x)};
-function render(){
- const t=Math.max(0,Math.min(1,scrollY/distance()));
- const fade=ease((t-.06)/.22),rise=ease((t-.26)/.17),leave=ease((t-.54)/.18),show=ease((t-.73)/.22);
- const reduced=motion.matches;
- function place(el,opacity,shift){
-  el.style.opacity=opacity;
-  el.style.transform='translateY('+(-50+(reduced?0:shift))+'%)';
- }
- place($('#first'),1-fade,-35*fade);
- place($('#more'),rise*(1-leave),30*(1-rise-leave));
- place(panel,show,8*(1-show));
- panel.inert=show<.6;
- const mobile=innerWidth<=760;
- const x=(mobile?9*show:0)+(reduced?0:2*sin(6.28*t));
- const y=(reduced?(t<.3?0:t<.7?.5:1):t)*61.24;
- canvas.style.transform='translate3d('+x+'%,'+(-y)+'%,0)';
-}
-addEventListener('scroll',render,{passive:true});
-addEventListener('resize',render);motion.addEventListener('change',render);
-render();drawRows(0);
-</script>
+<footer><a href="#top" class="wordmark">BLOOMÉ<small>VOLUME</small></a><small>© BLOOMÉ Volume</small><a class="shop-link" href="https://bloomevolume.com/">Zum Shop ↗</a></footer>
+<script src="app.js"></script>
+</body>
 </html>
