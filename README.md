@@ -1,0 +1,16 @@
+# BLOOMÉ — White / Silver editorial website
+
+Separate Design-Vorschau mit Kampagnenmotiv, animierten Produktverpackungen, filterbarem Produktkarussell, Produktdetails, Method-Bereich sowie einem Ausblick auf Find Your Map. Der alte Strähnen-Scroll ist entfernt. Die Bilder und Verpackungen sind vorläufige Visualisierungen für das spätere echte Shooting, keine Produktabbildungen.
+
+Die Website ist statisch. Lokal im Ordner der HTML-Datei starten:
+```sh
+python3 -m http.server 8000
+```
+Danach http://localhost:8000 öffnen. Die Shop-Links verweisen weiterhin auf den bestehenden externen Shop. Kein Shopify-Backend oder Checkout wird verändert. Find Your Map bleibt ein Ausblick; die Map-Logik wird separat entwickelt.
+
+## Bildmotive ersetzen
+- campaign.webp: großes Kampagnenmotiv
+- collection.webp: Gruppenaufnahme der Kollektionen
+- method.webp: Kit und Zubehör
+- pack-0.webp bis pack-3.webp: illustrative Verpackungsaufnahmen (die CSS-Masken sind auf die Vorschau zugeschnitten)
+- lob.webp, layers.webp, one-length.webp: vorläufige Haarschnitt-Referenzen
