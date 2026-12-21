@@ -11,6 +11,7 @@ Danach http://localhost:8000 öffnen. Die Shop-Links verweisen weiterhin auf den
 ## Bildmotive ersetzen
 - campaign.webp: großes Kampagnenmotiv
 - collection.webp: Gruppenaufnahme der Kollektionen
-- method.webp: Kit und Zubehör
+- method.webp: Kit und Zubehör (alternatives Kampagnenmotiv)
+- wefts.webp: Studio-Visualisierung nach Originalfotos der sechs Double Tape Wefts
 - pack-0.webp bis pack-3.webp: illustrative Produktaufnahmen der quadratischen Originalverpackung (150 × 150 × 50 mm, weiß mit Sichtfenster), mit transparentem Hintergrund
 - lob.webp, layers.webp, one-length.webp: vorläufige Haarschnitt-Referenzen
