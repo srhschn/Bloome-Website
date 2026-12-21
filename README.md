@@ -15,3 +15,6 @@ Danach http://localhost:8000 öffnen. Die Shop-Links verweisen weiterhin auf den
 - wefts.webp: Studio-Visualisierung nach Originalfotos der sechs Double Tape Wefts
 - pack-0.webp bis pack-3.webp: illustrative Produktaufnahmen der quadratischen Originalverpackung (150 × 150 × 50 mm, weiß mit Sichtfenster), mit transparentem Hintergrund
 - lob.webp, layers.webp, one-length.webp: vorläufige Haarschnitt-Referenzen
+
+## Hero-Medium
+Das Kampagnenmotiv startet randlos unter der transparenten Navigation. Das BV-Monogramm ist vorläufig. Für das echte Kampagnenvideo kann die Hero-Medienebene durch ein stummes Inline-Video mit dem vorhandenen Bild als Poster ersetzt werden; bei reduzierter Bewegung bleibt das Poster sichtbar.

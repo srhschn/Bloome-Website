@@ -12,24 +12,25 @@
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="header">
-  <button class="menu-button" id="menu-button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+<header class="header" id="top">
+  <a class="header-monogram" href="#top" aria-label="BLOOMÉ Volume Startseite"><span aria-hidden="true">B</span><span aria-hidden="true">V</span></a>
   <nav class="navigation" id="navigation" aria-label="Hauptnavigation">
     <a href="#collection">Shop the hair</a>
     <a href="#method">The method</a>
     <a href="#map">Find your map</a>
   </nav>
-  <a class="wordmark" href="#top" id="top" aria-label="BLOOMÉ Volume Startseite">BLOOMÉ<small>VOLUME</small></a>
   <a class="shop-link" href="https://bloomevolume.com/">Shop</a>
+  <button class="menu-button" id="menu-button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <img class="hero-image" src="assets/campaign.webp" alt="BLOOMÉ Kampagnenmotiv mit langem, glänzendem braunem Haar" width="1536" height="1024" fetchpriority="high">
+  <!-- This media layer accepts a future autoplaying muted playsinline video with the same poster. -->
+  <img class="hero-image hero-media" src="assets/campaign.webp" alt="BLOOMÉ Kampagnenmotiv mit langem, glänzendem braunem Haar" width="1536" height="1024" fetchpriority="high">
   <div class="hero-copy">
-    <p class="eyebrow">THE HAIR EXPERIENCE</p>
-    <h1 id="hero-title">Your new hair,<br><em>made easy.</em></h1>
+    <h1 id="hero-title" aria-label="BLOOMÉ Volume"><span class="hero-brand">BLOOMÉ</span><span class="hero-volume">VOLUME</span></h1>
+    <p class="hero-tagline">Your new hair, made easy.</p>
     <p class="intro-line">Salon-worthy hair. At home.</p>
-    <a class="button button-dark" href="#collection">Discover BLOOMÉ</a>
+    <a class="button hero-button" href="#collection">Discover BLOOMÉ</a>
   </div>
 </section>
 <section class="intro-section" aria-labelledby="intro-title">
