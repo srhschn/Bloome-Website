@@ -1,21 +1,16 @@
-# BLOOMÉ — The Hair Experience | White / Silver
+# BLOOMÉ — White / Silver editorial website
 
-Entwurfsstand der hellen BLOOMÉ Website. Die Gestaltung verwendet neutrale Weiß-, Grau- und Silbertöne; die Haarfarben bleiben natürlich.
+Separate Design-Vorschau mit Kampagnenmotiv, animierten Produktverpackungen, filterbarem Produktkarussell, Produktdetails, Method-Bereich sowie einem Ausblick auf Find Your Map. Der alte Strähnen-Scroll ist entfernt. Die Bilder und Verpackungen sind vorläufige Visualisierungen für das spätere echte Shooting, keine Produktabbildungen.
 
-## Lokal öffnen
-
-Im Repository-Verzeichnis:
-
+Die Website ist statisch. Lokal im Ordner der HTML-Datei starten:
 ```sh
 python3 -m http.server 8000
 ```
+Danach http://localhost:8000 öffnen. Die Shop-Links verweisen weiterhin auf den bestehenden externen Shop. Kein Shopify-Backend oder Checkout wird verändert. Find Your Map bleibt ein Ausblick; die Map-Logik wird separat entwickelt.
 
-Danach http://localhost:8000 öffnen. Die Website ist statisch, ohne npm, Backend oder Änderung am Shopify-Shop.
-
-- `index.html`: Inhalte und Shop-Links
-- `style.css`: Farbwelt, responsive Gestaltung und Typografie
-- `app.js`: Scroll-Sequenzen, Kollektionen und interaktive Haarfarbvorschau
-- `assets/bloome-espresso.webp`: vorläufige BLOOMÉ-Strähnenvisualisierung (transparentes WebP)
-- `assets/{lob,layers,one-length}.webp`: vorläufige Haarschnitt-Referenzen
-
-Die Bilddateien sind durch Bilder aus einem späteren echten Shooting ersetzbar. Die Strähnenvisualisierung nutzt eine digitale Farbtransformation zur Orientierung und ist kein farbechter Produktnachweis. Find Your Map ist als eigener Inhaltsbereich angelegt; die eigentliche Fragebogen-/Map-Integration folgt nach Freigabe der Regeln. Der Shop-Link verweist weiterhin auf den bestehenden externen Shop.
+## Bildmotive ersetzen
+- campaign.webp: großes Kampagnenmotiv
+- collection.webp: Gruppenaufnahme der Kollektionen
+- method.webp: Kit und Zubehör
+- pack-0.webp bis pack-3.webp: illustrative Verpackungsaufnahmen (die CSS-Masken sind auf die Vorschau zugeschnitten)
+- lob.webp, layers.webp, one-length.webp: vorläufige Haarschnitt-Referenzen

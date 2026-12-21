@@ -1,194 +1,63 @@
 'use strict';
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const collections=[
-{name:'Essential',price:260,shades:{Jet:['181312','312624'],Sable:['302019','5b3e31'],Espresso:['4a2d21','947155'],Mocha:['79523a','a67a56'],Biscuit:['b6976c','e0c49b'],Frost:['e1d4bc','f8efe2']}},
-{name:'Dimension',price:280,shades:{Slavic:['9c7d52','e3cda9'],Nordics:['b8a48c','f4e9d8'],Oats:['a88d6b','dac5a5'],Walnuts:['513529','a47e59'],Cinnamons:['713e27','c58b58']}}
+const products=[
+ ['Jet','Essential',260,'#171314',0],
+ ['Espresso','Essential',260,'#472e23',1],
+ ['Oats','Dimension',280,'#b29b7e',2],
+ ['Frost','Essential',260,'#e7d8c0',3],
+ ['Sable','Essential',260,'#30201b',1],
+ ['Mocha','Essential',260,'#75503d',1],
+ ['Biscuit','Essential',260,'#bf9a72',2],
+ ['Slavic','Dimension',280,'#b49a75',2],
+ ['Nordics','Dimension',280,'#e2d4bd',3],
+ ['Walnuts','Dimension',280,'#73543e',1],
+ ['Cinnamons','Dimension',280,'#ad6845',2],
 ];
-const canvas=$('#hair'),ctx=canvas.getContext('2d',{alpha:true});
-const {sin,pow}=Math;
-const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const ease=(v)=>{v=clamp(v);return v*v*(3-2*v)};
-let complete=false,active=0,chosen='Espresso';
-const photo=new Image();
-let sourcePixels,sourceCanvas,previousCanvas,shadeCanvas,fadeFrame=0;
-const thumbCache=new Map();
-function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
-function grade(image,name,collection){
- const data=new ImageData(new Uint8ClampedArray(image.data),image.width,image.height);
- const px=data.data;
- if(name==='Espresso')return data;
- const colors=collection.shades[name].map(hex=>hex.match(/../g).map(c=>parseInt(c,16)));
- const lut=new Uint8ClampedArray(768);
- for(let v=0;v<256;v++){
-  for(let c=0;c<3;c++){
-   const a=colors[0][c],b=colors[1][c];
-   let val;
-   if(v<32)val=a*pow(v/32,.72);
-   else if(v<86)val=a+(b-a)*ease((v-32)/54);
-   else val=b+(255-b)*clamp((v-86)/169)*.70;
-   lut[v*3+c]=val;
-  }
- }
- for(let i=0;i<px.length;i+=4){
-  const n=Math.round(px[i]*.2126+px[i+1]*.7152+px[i+2]*.0722)*3;
-  px[i]=lut[n];px[i+1]=lut[n+1];px[i+2]=lut[n+2];
- }
- return data;
-}
-function recolor(immediate=false){
- if(!complete)return;
- cancelAnimationFrame(fadeFrame);
- const w=canvas.width,h=canvas.height;
- const destination=shadeCanvas.getContext('2d');
- destination.putImageData(grade(sourcePixels,chosen,collections[active]),0,0);
- if(immediate||matchMedia('(prefers-reduced-motion: reduce)').matches){
-  ctx.clearRect(0,0,w,h);ctx.drawImage(shadeCanvas,0,0);return;
- }
- const previous=previousCanvas.getContext('2d');previous.clearRect(0,0,w,h);previous.drawImage(canvas,0,0);
- const start=performance.now();
- function blend(now){
-  const f=ease((now-start)/580);
-  ctx.clearRect(0,0,w,h);
-  ctx.globalAlpha=1-f;ctx.drawImage(previousCanvas,0,0);
-  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=f;ctx.drawImage(shadeCanvas,0,0);
-  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-  if(f<1)fadeFrame=requestAnimationFrame(blend);
- }
- fadeFrame=requestAnimationFrame(blend);
-}
-function refreshSamples(){
- if(!complete)return;
- const collection=collections[active];
- for(const el of all('.swatch')){
-  const name=el.title;
-  if(!thumbCache.has(name)){
-   const thumb=makeCanvas(100,160),tc=thumb.getContext('2d',{willReadFrequently:true});
-   const w=photo.naturalWidth,h=photo.naturalHeight;
-   tc.drawImage(photo,w*.46,h*.095,w*.20,h*.23,0,0,100,160);
-   tc.putImageData(grade(tc.getImageData(0,0,100,160),name,collection),0,0);
-   thumbCache.set(name,thumb.toDataURL('image/png'));
-  }
-  el.style.setProperty('--hair-sample','url("'+thumbCache.get(name)+'")');
-  el.classList.add('has-photo');
- }
-}
-
-function renderCollectionPreviews(){
-  const targetIds=['#essential-preview','#dimension-preview'];
-  collections.forEach((collection,i)=>{
-    const target=$(targetIds[i]);target.replaceChildren();
-    for(const [name,[a,b]] of Object.entries(collection.shades)){
-      const sample=document.createElement('span');
-      sample.style.backgroundImage='linear-gradient(90deg,#'+a+',#'+b+',#'+a+')';
-      if(complete){
-        const thumb=makeCanvas(110,260),tc=thumb.getContext('2d',{willReadFrequently:true});
-        tc.drawImage(photo,photo.naturalWidth*.46,photo.naturalHeight*.095,photo.naturalWidth*.20,photo.naturalHeight*.23,0,0,110,260);
-        tc.putImageData(grade(tc.getImageData(0,0,110,260),name,collection),0,0);
-        sample.style.backgroundImage='url("'+thumb.toDataURL('image/webp',.9)+'")';
-      }
-      target.append(sample);
-    }
-  });
-}
-
-photo.onload=()=>{
- canvas.width=photo.naturalWidth;canvas.height=photo.naturalHeight;
- sourceCanvas=makeCanvas(canvas.width,canvas.height);
- shadeCanvas=makeCanvas(canvas.width,canvas.height);
- previousCanvas=makeCanvas(canvas.width,canvas.height);
- const sc=sourceCanvas.getContext('2d',{willReadFrequently:true});
- sc.drawImage(photo,0,0);
- sourcePixels=sc.getImageData(0,0,canvas.width,canvas.height);
- complete=true;recolor(true);refreshSamples();canvas.classList.add('ready');$('.fallback-hair').classList.add('hidden');renderCollectionPreviews();
+const $=s=>document.querySelector(s);
+const track=$('#products'), dialog=$('#product-dialog'),prev=$('#prev'),next=$('#next');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let previousTrigger=null;
+const tile=(p)=>{const [name,col,price,color,photo]=p;
+ const card=document.createElement('button');card.className='product-card';card.type='button';
+ card.setAttribute('aria-label',name+', '+col+', '+price+' Euro – Produktdetails');
+ card.innerHTML='<div class="product-image"><div class="packshot pack-'+photo+'"><img src="assets/pack-'+photo+'.webp" alt="" width="384" height="1024" loading="lazy"></div><span class="product-label">'+col+'</span></div><div class="product-info"><div><h3><span class="shade-dot" style="background:'+color+'"></span>'+name+'</h3><p>Double Tape Wefts</p></div><span class="product-price">'+price+' €</span></div>';
+ card.addEventListener('click',()=>openProduct(p,card));return card;
 };
-photo.src='assets/bloome-espresso.webp';
-function pick(name){
- chosen=name;
- all('.swatch').forEach(el=>el.setAttribute('aria-pressed',el.title===chosen));
- $('.selection output').textContent=chosen;$('.price').textContent=collections[active].price+' €';
- recolor()
+function updateControls(){prev.disabled=track.scrollLeft<=3;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-3;}
+function render(filter='all'){
+ track.replaceChildren(...products.filter(p=>filter==='all'||p[1]===filter).map(tile));
+ track.scrollTo({left:0,behavior:'instant'});requestAnimationFrame(updateControls);
+ document.querySelectorAll('[data-filter]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===filter)));
 }
-function switchCollection(i){
- active=i;all('.tabs button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
- const shadeList=collections[i].shades;$('.swatches').replaceChildren();
- for(const [name,[a,b]] of Object.entries(shadeList)){
-  const el=document.createElement('button');el.className='swatch';el.title=name;el.setAttribute('aria-label',name);el.style.setProperty('--a','#'+a);el.style.setProperty('--b','#'+b);el.addEventListener('click',()=>pick(name));$('.swatches').append(el);
- }
- pick(chosen in shadeList?chosen:Object.keys(shadeList)[i?0:2]);refreshSamples()
+function move(direction){const card=track.firstElementChild;if(!card)return;track.scrollBy({left:direction*(card.getBoundingClientRect().width+12)*Math.max(1,Math.floor(track.clientWidth/card.getBoundingClientRect().width)-1),behavior:reduced.matches?'auto':'smooth'});}
+prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+track.addEventListener('scroll',updateControls,{passive:true});addEventListener('resize',updateControls);
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>render(btn.dataset.filter)));
+function openProduct([name,col,price,color,photo],trigger){
+ previousTrigger=trigger;
+ $('#dialog-image').src='assets/pack-'+photo+'.webp';
+ $('#dialog-packshot').className='packshot pack-'+photo;
+ $('#dialog-collection').textContent=col;
+ $('#product-name').textContent=name;
+ $('#dialog-price').textContent=price+' €';
+ $('#dialog-swatch').style.background=color;
+ dialog.showModal();
 }
-collections.forEach((collection,i)=>{const el=document.createElement('button');el.textContent=collection.name;el.addEventListener('click',()=>switchCollection(i));$('.tabs').append(el)});
-switchCollection(0);renderCollectionPreviews();
-const stage=$('.stage'),journey=$('.journey'),shades=$('.shades'),cue=$('#scrollcue'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let target=0,current=0,last=-1,framePending=false;
-const introStart=performance.now(), introDuration=1000;
-// Individual word masks are made from BLOOMÉ's own copy, not an external motion library.
-const displayHeadings=all('.chapter h1,.chapter h2,.shades h2');
-for(const heading of displayHeadings){
- const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- for(const node of nodes){
-  if(!node.nodeValue.trim())continue;
-  const frag=document.createDocumentFragment();
-  for(const part of node.nodeValue.split(/(\s+)/)){
-   if(!part)continue;
-   if(/^\s+$/.test(part)){frag.append(document.createTextNode(part));continue}
-   const mask=document.createElement('span'),body=document.createElement('span');
-   mask.className='word-mask';body.className='word-body';body.textContent=part;mask.append(body);frag.append(mask)
-  }
-  node.replaceWith(frag);
- }
+$('#close-dialog').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();}});
+dialog.addEventListener('close',()=>previousTrigger?.focus());
+const menu=$('#menu-button'),nav=$('#navigation');
+function setMenu(open){menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');nav.classList.toggle('open',open);}
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+render();
+if('IntersectionObserver' in window&&!reduced.matches){
+ document.documentElement.classList.add('js-motion');
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}},{threshold:0.06});
+ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 }
-function revealWords(el,entry,exit=0){
- const words=Array.from(el.querySelectorAll('.word-body'));
- const stagger=words.length>1?.26/(words.length-1):0;
- words.forEach((word,index)=>{
-  const progress=reduce.matches?1:ease((entry-index*stagger)/(.74));
-  const leave=reduce.matches?0:ease(clamp(exit*1.12-index*.018));
-  word.style.setProperty('--lift',((1-progress)*102-leave*48)+'%');
-  word.style.setProperty('--word-alpha',String(progress*(1-leave*.65)));
- })
-}
-const dist=()=>Math.max(1,journey.offsetHeight-stage.offsetHeight);
-const setTarget=()=>{target=clamp(scrollY/dist());if(!framePending){framePending=true;requestAnimationFrame(tick)}};
-function showChapter(el,a,shift){
- el.style.opacity=String(a);el.style.transform='translate3d(0,calc(-50% + '+(reduce.matches?0:shift)+'px),0)';el.setAttribute('aria-hidden',a<.015?'true':'false')
-}
-function render(t){
- const introExit=ease((t-.05)/.19);
- const intro=1-introExit;
- const introEntry=reduce.matches?1:clamp((performance.now()-introStart)/introDuration);
- const secondEntry=clamp((t-.15)/.15), secondExit=ease((t-.39)/.14);
- const thirdEntry=clamp((t-.43)/.16), thirdExit=ease((t-.69)/.12);
- const second=ease(secondEntry)*(1-secondExit);
- const third=ease(thirdEntry)*(1-thirdExit);
- const finish=ease((t-.77)/.19);
- showChapter($('#opening'),intro,-42*(1-intro));
- showChapter($('#second'),second,28*(1-second));
- showChapter($('#third'),third,32*(1-third));
- revealWords($('#opening'),introEntry,introExit);
- revealWords($('#second'),secondEntry,secondExit);
- revealWords($('#third'),thirdEntry,thirdExit);
- revealWords(shades,clamp((t-.77)/.19));
- shades.style.opacity=String(finish);shades.style.transform='translate3d(0,calc(-50% + '+(24*(1-finish))+'px),0)';shades.inert=finish<.8;shades.setAttribute('aria-hidden',finish<.8?'true':'false');shades.classList.toggle('ready-for-input',finish>=.8);
- cue.style.opacity=String(1-ease(t/.18));cue.style.pointerEvents=t>.16?'none':'auto';cue.tabIndex=t>.16?-1:0;
- $('.progress i').style.width=(t*100)+'%';
- const mobile=innerWidth<=760;
- // The camera glides from the roots, through the reflective midsection, to the tips.
- const scroll=reduce.matches?Math.round(t*3)/3:t;
- const zoom=1+.22*sin(scroll*Math.PI)+.08*ease((scroll-.56)/.17)-.12*ease((scroll-.77)/.23);
- const travel=scroll*53.5;
- const sweep=mobile?3.5*sin(scroll*5.4)+7*finish:5.5*sin(scroll*5.4)+8*finish;
- const transform='translate3d('+sweep+'%,'+(-travel)+'%,0) scale('+zoom+') rotate('+(-2.2*sin(scroll*Math.PI))+'deg)'; canvas.style.transform=transform;$('.fallback-hair').style.transform=transform;
-}
-function tick(){
- if(reduce.matches)current=target;else current+=(target-current)*.19;
- if(Math.abs(target-current)<.0003)current=target;
- const introActive=!reduce.matches&&performance.now()-introStart<introDuration+50;
- if(current!==last||introActive){render(current);last=current}
- if(current!==target||introActive)requestAnimationFrame(tick);else{render(current);framePending=false}
-}
-function jump(t){window.scrollTo({top:dist()*Number(t),behavior:reduce.matches?'instant':'smooth'})}
-all('[data-go]').forEach(el=>el.addEventListener('click',()=>jump(el.dataset.go)));
-all('[data-collection]').forEach(el=>el.addEventListener('click',()=>{switchCollection(Number(el.dataset.collection));jump(1)}));
-addEventListener('scroll',setTarget,{passive:true});addEventListener('resize',()=>{last=-1;setTarget()});reduce.addEventListener('change',()=>{last=-1;setTarget()});
-render(0);setTarget();
+const floats=[...document.querySelectorAll('[data-float]')],section=$('.intro-section');
+let scheduled=false;
+function parallax(){scheduled=false;const midpoint=section.getBoundingClientRect().top+section.offsetHeight/2-innerHeight/2;for(const image of floats){const travel=reduced.matches?0:Math.max(-80,Math.min(80,midpoint*Number(image.dataset.float)));image.style.setProperty('--travel',travel+'px');}}
+function onScroll(){if(!scheduled){scheduled=true;requestAnimationFrame(parallax);}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);reduced.addEventListener('change',onScroll);parallax();
